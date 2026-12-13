@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0e11">
+  <meta name="description" content="Portfólio de Nicolas Rodrigues. Estudante de Análise e Desenvolvimento de Sistemas, com foco em Java, SQL e desenvolvimento back-end.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Nicolas Rodrigues — Desenvolvimento back-end">
+  <meta property="og:description" content="Projetos de estudo, experiência em suporte técnico e trajetória em desenvolvimento Java.">
+  <title>Nicolas Rodrigues — Portfólio</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/img/favicon.svg">
+  <script>
+    document.documentElement.classList.add('js');
+    try { document.documentElement.dataset.theme = localStorage.getItem('carbon-studio-theme') === 'light' ? 'light' : 'dark'; }
+    catch (_) { document.documentElement.dataset.theme = 'dark'; }
+  </script>
+  <link rel="stylesheet" href="./assets/css/portal.css">
+  <script src="./data/conteudo.js" defer></script>
+  <script src="./assets/js/portal.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <div class="noise-grid" aria-hidden="true"></div>
+  <header class="topbar" aria-label="Cabeçalho do portfólio">
+    <a class="wordmark" href="#inicio" aria-label="Nicolas Rodrigues, ir ao início"><span class="brand-letters">NR<span class="brand-dot">.</span></span><span class="brand-caption">Nicolas<br>Rodrigues</span></a>
+    <div class="header-trail"><span class="header-signal" aria-hidden="true"></span><span data-route-label>PORTFÓLIO / 2026</span></div>
+    <div class="topbar-actions">
+      <a class="back-control" href="#inicio" data-return hidden><span aria-hidden="true">←</span> Voltar ao menu <kbd>ESC</kbd></a>
+      <button class="theme-control" type="button" data-theme-toggle aria-label="Ativar tema claro"><span class="theme-symbol" aria-hidden="true">◐</span><span class="theme-label">TEMA</span></button>
+    </div>
+  </header>
+
+  <main id="conteudo" class="page-stage" tabindex="-1">
+    <section class="view home-view is-active" id="inicio" data-view="inicio" aria-labelledby="intro-title">
+      <div class="home-center">
+        <p class="overline"><span class="pixel-symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></span> DESENVOLVIMENTO DE SOFTWARE <span class="violet-slash" aria-hidden="true">/</span> JAVA & SQL</p>
+        <h1 id="intro-title">Nicolas<br><span class="name-row">Rodrigues<span class="punctuation">.</span></span></h1>
+        <p class="home-lead">Desenvolvedor back-end em formação.<br><span>Projetos, experiências e o caminho até o primeiro estágio.</span></p>
+        <nav class="home-menu" aria-label="Escolha uma seção">
+          <a class="menu-item" href="#projetos" data-destination="projetos"><span class="menu-index">01</span><span class="menu-name">Projetos</span><span class="menu-detail">O que estou construindo</span><span class="menu-arrow" aria-hidden="true">↗</span></a>
+          <a class="menu-item" href="#experiencia" data-destination="experiencia"><span class="menu-index">02</span><span class="menu-name">Experiência</span><span class="menu-detail">Do suporte ao código</span><span class="menu-arrow" aria-hidden="true">↗</span></a>
+          <a class="menu-item" href="#sobre" data-destination="sobre"><span class="menu-index">03</span><span class="menu-name">Sobre mim</span><span class="menu-detail">Formação e conhecimentos</span><span class="menu-arrow" aria-hidden="true">↗</span></a>
+          <a class="menu-item" href="#curriculo" data-destination="curriculo"><span class="menu-index">04</span><span class="menu-name">Currículo</span><span class="menu-detail">Resumo para recrutadores</span><span class="menu-arrow" aria-hidden="true">↗</span></a>
+          <a class="menu-item" href="#contato" data-destination="contato"><span class="menu-index">05</span><span class="menu-name">Contato</span><span class="menu-detail">Vamos conversar</span><span class="menu-arrow" aria-hidden="true">↗</span></a>
+        </nav>
+        <div class="home-foot"><span><span class="availability-dot" aria-hidden="true"></span> <span data-availability>Em busca de estágio</span></span><span class="mono micro">VALINHOS — SP <span class="violet-slash" aria-hidden="true">✳</span> BRASIL</span></div>
+      </div>
+    </section>
+
+    <section class="view content-view" id="projetos" data-view="projetos" aria-labelledby="projects-title">
+      <div class="view-container">
+        <div class="view-heading"><p class="section-counter">01 / PROJETOS <span class="violet-slash">◆</span> CADERNO DE DESENVOLVIMENTO</p><h2 id="projects-title">Projetos<span class="serif-ital"> em evolução.</span></h2><p>Exercícios e aplicações de estudo. O que está documentado aparece como tal; os projetos futuros ficam separados dos já realizados.</p></div>
+        <div class="filter-header"><div id="filtros-projetos" class="filters" role="group" aria-label="Filtrar projetos"></div><span id="contador-projetos" class="mono project-counter" role="status" aria-live="polite"></span></div>
+        <div id="lista-projetos" class="portfolio-grid"></div>
+        <div class="future-project" id="proximo-projeto"><div><p class="section-counter">PRÓXIMO CAPÍTULO <span class="violet-slash">/</span> EM PLANEJAMENTO</p><h3 data-proximo-nome>PrintOps</h3><p data-proximo-descricao>Uma proposta de sistema para monitoramento de impressoras.</p><div class="stack-line" id="proximo-stack"></div></div><div class="roadmap"><span class="mono micro">ETAPAS PREVISTAS</span><ol id="proximo-etapas"></ol><p>Projeto planejado. Ainda não é uma aplicação concluída.</p></div></div>
+      </div>
+    </section>
+
+    <section class="view content-view" id="experiencia" data-view="experiencia" aria-labelledby="experience-title">
+      <div class="view-container"><div class="view-heading"><p class="section-counter">02 / EXPERIÊNCIA <span class="violet-slash">◆</span> PRÁTICA PROFISSIONAL</p><h2 id="experience-title">Antes do código,<br><span class="serif-ital">o diagnóstico.</span></h2><p>Minha experiência com equipamentos e atendimento técnico trouxe repertório em investigação de problemas, testes e documentação.</p></div><div class="experience-list" id="lista-experiencia"></div><div class="editorial-note"><span class="note-mark" aria-hidden="true">✳</span><p>O que levo dessa experiência para desenvolvimento: observar o comportamento, reproduzir o problema e validar a solução — sem pular etapas.</p></div></div>
+    </section>
+
+    <section class="view content-view" id="sobre" data-view="sobre" aria-labelledby="about-title">
+      <div class="view-container"><div class="view-heading"><p class="section-counter">03 / SOBRE MIM <span class="violet-slash">◆</span> FORMAÇÃO & APRENDIZADO</p><h2 id="about-title">Curiosidade técnica.<br><span class="serif-ital">Construção constante.</span></h2><p>Sou estudante de Análise e Desenvolvimento de Sistemas, com interesse especial em Java, SQL e no funcionamento dos sistemas por trás das interfaces.</p></div><div class="about-layout"><div class="about-prose" id="biografia"></div><div class="about-meta"><article class="info-panel"><p class="mono micro">FORMAÇÃO ACADÊMICA</p><h3 data-curso>ADS</h3><p data-formacao-instituicao></p><div class="edu-pair"><span data-formacao-tipo></span><span data-formacao-periodo></span></div><p class="muted small" data-formacao-detalhe></p></article><div class="skills-group"><p class="mono micro">TECNOLOGIAS & FERRAMENTAS</p><div id="lista-habilidades"></div></div></div></div></div>
+    </section>
+
+    <section class="view content-view" id="curriculo" data-view="curriculo" aria-labelledby="cv-title">
+      <div class="view-container"><div class="view-heading"><p class="section-counter">04 / CURRÍCULO <span class="violet-slash">◆</span> RESUMO PROFISSIONAL</p><h2 id="cv-title">Uma trajetória.<br><span class="serif-ital">Próximos desafios.</span></h2><p>Informações essenciais para quem está avaliando candidatos a estágio em desenvolvimento.</p></div><div class="cv-layout"><div class="cv-lead"><div class="document-icon" aria-hidden="true"><span>NR</span><i>PDF</i></div><h3>Currículo profissional</h3><p data-summary-cv></p><a class="download-cta" data-curriculo href="./assets/docs/curriculo-nicolas-rodrigues.pdf" target="_blank" rel="noopener noreferrer">Abrir currículo em PDF <span aria-hidden="true">↗</span></a><p class="small muted">O PDF abre em outra aba. Revise seus dados de contato e formação antes de enviar candidaturas.</p></div><dl class="cv-points"><div><dt>OBJETIVO</dt><dd>Estágio em desenvolvimento back-end</dd></div><div><dt>FOCO TÉCNICO</dt><dd>Java, orientação a objetos e SQL</dd></div><div><dt>EXPERIÊNCIA</dt><dd>Suporte técnico, diagnóstico e manutenção</dd></div><div><dt>LOCALIZAÇÃO</dt><dd data-local>Valinhos, SP</dd></div></dl></div></div>
+    </section>
+
+    <section class="view content-view" id="contato" data-view="contato" aria-labelledby="contact-title">
+      <div class="view-container contact-layout"><div><p class="section-counter">05 / CONTATO <span class="violet-slash">◆</span> PRÓXIMA CONVERSA</p><h2 id="contact-title">Vamos<br><span class="serif-ital">conversar?</span></h2></div><div class="contact-panel"><p>Estou buscando uma oportunidade de estágio em desenvolvimento back-end. Se meu perfil fizer sentido para sua equipe, será um prazer conversar.</p><div id="contato-links" class="contact-actions"></div><div class="contact-location"><span class="availability-dot" aria-hidden="true"></span><span data-local>Valinhos, SP</span> · Brasil</div></div></div>
+    </section>
+  </main>
+
+  <footer class="global-footer"><span>© <span id="ano-atual">2026</span> NICOLAS RODRIGUES</span><span>HTML / CSS / JAVASCRIPT <span class="footer-star">✳</span></span><span class="footer-tip">ESC PARA VOLTAR</span></footer>
+</body>
+</html>

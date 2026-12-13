@@ -1,0 +1,499 @@
+{
+  "passed": 98,
+  "total": 98,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "anchor index.html #conteudo",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "anchor index.html #inicio",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "anchor index.html #inicio",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "anchor index.html #projetos",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "anchor index.html #experiencia",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "anchor index.html #sobre",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "anchor index.html #curriculo",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "anchor index.html #contato",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "file link index.html ./assets/docs/curriculo-nicolas-rodrigues.pdf",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "asset index.html ./assets/img/favicon.svg",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "asset index.html ./assets/css/portal.css",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "asset index.html ./assets/docs/curriculo-nicolas-rodrigues.pdf",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "asset index.html ./data/conteudo.js",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "asset index.html ./assets/js/portal.js",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "anchor projeto.html #conteudo",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "file link projeto.html ./index.html#inicio",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "target section ./index.html#inicio",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "file link projeto.html ./index.html#projetos",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "target section ./index.html#projetos",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "file link projeto.html ./index.html#projetos",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "target section ./index.html#projetos",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "asset projeto.html ./assets/img/favicon.svg",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "asset projeto.html ./assets/css/estilo.css",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "asset projeto.html ./assets/css/fusion.css",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "asset projeto.html ./assets/css/portal.css",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "asset projeto.html ./assets/css/portal-detail.css",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "asset projeto.html ./data/conteudo.js",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "asset projeto.html ./assets/js/site.js",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "asset projeto.html ./assets/js/projeto.js",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "home visible",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "five central options",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "removed quote panel",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "no primary top navigation",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "projects view",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "forward zoom direction",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "other hidden",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "projects URL hash",
+      "passed": true,
+      "detail": "about:blank#projetos"
+    },
+    {
+      "name": "3 projects",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "back control appears",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "filter mobile",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "filter reset",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "ESC back home",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "reverse zoom direction",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "open experiencia",
+      "passed": true,
+      "detail": "about:blank#experiencia"
+    },
+    {
+      "name": "return experiencia",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "open sobre",
+      "passed": true,
+      "detail": "about:blank#sobre"
+    },
+    {
+      "name": "Skip link does not reset scene",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "return sobre",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "open curriculo",
+      "passed": true,
+      "detail": "about:blank#curriculo"
+    },
+    {
+      "name": "PDF button",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "return curriculo",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "open contato",
+      "passed": true,
+      "detail": "about:blank#contato"
+    },
+    {
+      "name": "email button",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "return contato",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "theme toggles to light",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "theme toggles back dark",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "home 320 no overflow",
+      "passed": true,
+      "detail": "[320, 320]"
+    },
+    {
+      "name": "about 320 no overflow",
+      "passed": true,
+      "detail": "[320, 320]"
+    },
+    {
+      "name": "home 360 no overflow",
+      "passed": true,
+      "detail": "[360, 360]"
+    },
+    {
+      "name": "about 360 no overflow",
+      "passed": true,
+      "detail": "[360, 360]"
+    },
+    {
+      "name": "home 390 no overflow",
+      "passed": true,
+      "detail": "[390, 390]"
+    },
+    {
+      "name": "about 390 no overflow",
+      "passed": true,
+      "detail": "[390, 390]"
+    },
+    {
+      "name": "home 768 no overflow",
+      "passed": true,
+      "detail": "[768, 768]"
+    },
+    {
+      "name": "about 768 no overflow",
+      "passed": true,
+      "detail": "[768, 768]"
+    },
+    {
+      "name": "home 1024 no overflow",
+      "passed": true,
+      "detail": "[1024, 1024]"
+    },
+    {
+      "name": "about 1024 no overflow",
+      "passed": true,
+      "detail": "[1024, 1024]"
+    },
+    {
+      "name": "home 1440 no overflow",
+      "passed": true,
+      "detail": "[1440, 1440]"
+    },
+    {
+      "name": "about 1440 no overflow",
+      "passed": true,
+      "detail": "[1440, 1440]"
+    },
+    {
+      "name": "home 1920 no overflow",
+      "passed": true,
+      "detail": "[1920, 1920]"
+    },
+    {
+      "name": "about 1920 no overflow",
+      "passed": true,
+      "detail": "[1920, 1920]"
+    },
+    {
+      "name": "detail valid 320",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "detail back link 320",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "detail 320 no overflow",
+      "passed": true,
+      "detail": "[320, 320]"
+    },
+    {
+      "name": "detail valid 390",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "detail back link 390",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "detail 390 no overflow",
+      "passed": true,
+      "detail": "[390, 390]"
+    },
+    {
+      "name": "detail valid 768",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "detail back link 768",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "detail 768 no overflow",
+      "passed": true,
+      "detail": "[768, 768]"
+    },
+    {
+      "name": "detail valid 1440",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "detail back link 1440",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "detail 1440 no overflow",
+      "passed": true,
+      "detail": "[1440, 1440]"
+    },
+    {
+      "name": "detail valid 1920",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "detail back link 1920",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "detail 1920 no overflow",
+      "passed": true,
+      "detail": "[1920, 1920]"
+    },
+    {
+      "name": "invalid detail view",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "reduced motion navigation works",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "detail scene cofrinho-java",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "detail next link cofrinho-java",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "no invented project links cofrinho-java",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "detail scene modelo-academico",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "detail next link modelo-academico",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "no invented project links modelo-academico",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "detail scene lista-tarefas-android",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "detail next link lista-tarefas-android",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "no invented project links lista-tarefas-android",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Cursor SVGs exist",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "JavaScript errors absent",
+      "passed": true,
+      "detail": "[]"
+    }
+  ],
+  "errors": [],
+  "browser_note": "In-memory HTML/CSS/JS via Playwright Chromium; navigation over localhost/file:// blocked by sandbox admin policy. Anchors/assets verified separately."
+}
