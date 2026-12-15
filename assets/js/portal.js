@@ -14,7 +14,7 @@
   const text = (selector, value) => { if ($(selector) && value !== undefined && value !== null) $(selector).textContent = String(value); };
   const httpsURL = value => typeof value === 'string' && /^https:\/\/[\w.-]+(?:[:/]|$)/i.test(value);
   const resume = data?.pessoa?.curriculo || '';
-  const routeNames = {inicio:'PORTFÓLIO / 2026',projetos:'01 / PROJETOS',experiencia:'02 / EXPERIÊNCIA',sobre:'03 / SOBRE MIM',curriculo:'04 / CURRÍCULO',contato:'05 / CONTATO'};
+  const routeNames = {inicio:'PORTFÓLIO / 2026',projetos:'01 / PROJETOS',experiencia:'02 / EXPERIÊNCIA',curriculo:'04 / CURRÍCULO',contato:'05 / CONTATO'};
   const allViews = new Map($$('[data-view]').map(view => [view.dataset.view, view]));
 
   function hydrate() {
@@ -100,17 +100,6 @@
       }
       item.append(main);expRoot?.append(item);
     });
-    (data.pessoa.bio || []).forEach(p=>$('#biografia')?.append(node('p','',p)));
-    text('[data-curso]',data.formacao?.curso);
-    text('[data-formacao-instituicao]',data.formacao?.instituicao);
-    text('[data-formacao-tipo]',data.formacao?.tipo);
-    text('[data-formacao-periodo]',data.formacao?.periodo);
-    text('[data-formacao-detalhe]',data.formacao?.detalhe);
-    (data.habilidades||[]).forEach(skill => {
-      const div=node('div','skill-block');
-      div.append(node('h4','',skill.titulo),node('p','',(skill.itens||[]).join(' · ')));
-      $('#lista-habilidades')?.append(div);
-    });
     const contact=$('#contato-links');
     if (contact) {
       if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.pessoa.email || '')) {
@@ -148,6 +137,14 @@
     try { history.pushState({view:route}, '', url); }
     catch (_) { location.hash = '#' + route; }
   }
+  function redirectLegacyProfileHash() {
+    if (location.protocol === 'about:') return false;
+    let key = '';
+    try { key = decodeURIComponent(location.hash.slice(1) || ''); } catch (_) { return false; }
+    if (key === 'sobre') { location.replace('./sobre.html'); return true; }
+    if (key === 'formacoes' || key === 'formacao-academica') { location.replace('./sobre.html#formacao'); return true; }
+    return false;
+  }
   function hashView(){
     let key='inicio';
     try { key=decodeURIComponent(location.hash.slice(1) || 'inicio'); } catch (_) { return 'inicio'; }
@@ -179,6 +176,7 @@
     if(animate&&!reduced){const scene=allViews.get(next);scene.classList.remove('fallback-enter');void scene.offsetWidth;scene.classList.add('fallback-enter');}
     focus();
   }
+  redirectLegacyProfileHash();
   const initial=hashView();
   allViews.forEach((view,name)=>{view.classList.toggle('is-active',name===initial);view.setAttribute('aria-hidden',String(name!==initial));});
   active=initial;document.body.dataset.view=initial;
@@ -198,7 +196,7 @@
   });
   window.addEventListener('popstate',()=>{ if(location.hash==='#conteudo') return; changeView(hashView()); });
   // The skip link targets the main landmark, not a scene. Do not navigate home on it.
-  window.addEventListener('hashchange',()=>{ if(location.hash==='#conteudo') return; changeView(hashView()); });
+  window.addEventListener('hashchange',()=>{ if(location.hash==='#conteudo' || redirectLegacyProfileHash()) return; changeView(hashView()); });
   document.addEventListener('keydown',event=>{
     if(event.key==='Escape'&&active!=='inicio'&&!event.defaultPrevented){
       event.preventDefault();

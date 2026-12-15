@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0e11">
+  <meta name="description" content="Sobre Nicolas Rodrigues: visão geral, formação acadêmica na UniCesumar e Faculdade Impacta Tecnologia, habilidades práticas e experiência técnica.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Sobre mim — Nicolas Rodrigues">
+  <meta property="og:description" content="Perfil profissional, trajetória acadêmica, habilidades em Java e SQL e experiência com suporte técnico.">
+  <title>Sobre mim — Nicolas Rodrigues</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/img/favicon.svg">
+  <script>
+    document.documentElement.classList.add('js');
+    try { document.documentElement.dataset.theme = localStorage.getItem('carbon-studio-theme') === 'light' ? 'light' : 'dark'; }
+    catch (_) { document.documentElement.dataset.theme = 'dark'; }
+  </script>
+  <link rel="stylesheet" href="./assets/css/portal.css">
+  <link rel="stylesheet" href="./assets/css/sobre.css">
+  <script src="./data/conteudo.js" defer></script>
+  <script src="./assets/js/sobre.js" defer></script>
+</head>
+<body class="about-profile-page">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <div class="noise-grid" aria-hidden="true"></div>
+  <header class="topbar" aria-label="Cabeçalho do portfólio">
+    <a class="wordmark" href="./index.html#inicio" aria-label="Nicolas Rodrigues, ir ao início"><span class="brand-letters">NR<span class="brand-dot">.</span></span><span class="brand-caption">Nicolas<br>Rodrigues</span></a>
+    <div class="header-trail"><span class="header-signal" aria-hidden="true"></span><span>03 / SOBRE MIM</span></div>
+    <div class="topbar-actions">
+      <a class="back-control" href="./index.html#inicio"><span aria-hidden="true">←</span> Voltar ao menu</a>
+      <button class="theme-control" type="button" data-theme-toggle aria-label="Ativar tema claro"><span class="theme-symbol" aria-hidden="true">☀</span><span class="theme-label">TEMA</span></button>
+    </div>
+  </header>
+
+  <main id="conteudo" class="profile-page" tabindex="-1">
+    <div class="view-container">
+      <header class="profile-hero" aria-labelledby="profile-title">
+        <p class="section-counter">03 / PERFIL <span class="violet-slash">◆</span> SOBRE MIM</p>
+        <div class="profile-header-grid">
+          <div>
+            <h1 id="profile-title">Sobre <span class="serif-ital">mim.</span></h1>
+            <p class="profile-intro" data-profile-intro>Desenvolvedor back-end em formação, unindo a prática em suporte técnico ao estudo de Java e SQL.</p>
+          </div>
+          <div class="profile-meta-strip" aria-label="Resumo rápido do perfil">
+            <span class="profile-meta-status"><span class="availability-dot" aria-hidden="true"></span><span data-availability>Em busca de estágio em desenvolvimento</span></span>
+            <span class="profile-meta-line"><span data-local>Valinhos, SP</span> · Brasil</span>
+            <span class="profile-meta-focus">JAVA · POO · SQL</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="profile-tabs-wrap">
+        <div class="profile-tabs" role="tablist" aria-label="Seções do perfil">
+          <button class="profile-tab" type="button" id="tab-visao-geral" data-tab="visao-geral" role="tab" aria-selected="true" aria-controls="panel-visao-geral" tabindex="0"><span class="tab-index" aria-hidden="true">01</span> Visão geral</button>
+          <button class="profile-tab" type="button" id="tab-formacao" data-tab="formacao" role="tab" aria-selected="false" aria-controls="panel-formacao" tabindex="-1"><span class="tab-index" aria-hidden="true">02</span> Formação acadêmica</button>
+          <button class="profile-tab" type="button" id="tab-habilidades" data-tab="habilidades" role="tab" aria-selected="false" aria-controls="panel-habilidades" tabindex="-1"><span class="tab-index" aria-hidden="true">03</span> Habilidades e ferramentas</button>
+          <button class="profile-tab" type="button" id="tab-experiencia" data-tab="experiencia" role="tab" aria-selected="false" aria-controls="panel-experiencia" tabindex="-1"><span class="tab-index" aria-hidden="true">04</span> Experiência técnica</button>
+        </div>
+      </div>
+
+      <div class="profile-panels">
+        <section class="profile-panel" id="panel-visao-geral" role="tabpanel" aria-labelledby="tab-visao-geral" tabindex="0">
+          <div class="overview-grid">
+            <div class="overview-story" id="perfil-visao-geral"></div>
+            <aside class="profile-card" aria-label="Dados e links do perfil">
+              <p class="mono micro profile-card-kicker">RESUMO RÁPIDO</p>
+              <dl class="profile-facts" id="perfil-fatos"></dl>
+              <div class="profile-links" id="perfil-links"></div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="profile-panel" id="panel-formacao" role="tabpanel" aria-labelledby="tab-formacao" tabindex="0" hidden>
+          <div class="panel-head">
+            <div>
+              <p class="section-counter panel-counter">02 <span class="violet-slash">◆</span> FORMAÇÃO ACADÊMICA</p>
+              <h2>Formação <span class="serif-ital">acadêmica</span></h2>
+            </div>
+            <p>Graduação em andamento e próximo passo planejado na área de tecnologia.</p>
+          </div>
+          <div id="perfil-formacoes" class="education-grid" aria-label="Formação acadêmica"></div>
+        </section>
+
+        <section class="profile-panel" id="panel-habilidades" role="tabpanel" aria-labelledby="tab-habilidades" tabindex="0" hidden>
+          <div class="panel-head">
+            <div>
+              <p class="section-counter panel-counter">03 <span class="violet-slash">◆</span> HABILIDADES E FERRAMENTAS</p>
+              <h2>Uso na <span class="serif-ital">prática</span></h2>
+            </div>
+            <p>Tecnologias organizadas por área de uso e aplicadas em projetos e estudos reais.</p>
+          </div>
+          <div id="perfil-habilidades" class="skills-grid"></div>
+        </section>
+
+        <section class="profile-panel" id="panel-experiencia" role="tabpanel" aria-labelledby="tab-experiencia" tabindex="0" hidden>
+          <div class="panel-head">
+            <div>
+              <p class="section-counter panel-counter">04 <span class="violet-slash">◆</span> EXPERIÊNCIA TÉCNICA</p>
+              <h2>Suporte técnico <span class="serif-ital">e diagnóstico</span></h2>
+            </div>
+            <p>Prática diária com equipamentos, testes e configuração em rede.</p>
+          </div>
+          <div id="perfil-experiencia" class="experience-stack"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="global-footer">
+    <span>© <span id="ano-atual">2026</span> NICOLAS RODRIGUES</span>
+    <span>HTML / CSS / JAVASCRIPT <span class="footer-star">✳</span></span>
+    <a href="./index.html#inicio" class="footer-back">← VOLTAR AO MENU</a>
+  </footer>
+</body>
+</html>

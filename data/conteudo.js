@@ -40,15 +40,159 @@ window.PORTFOLIO = {
   formacao: {
     curso: 'Análise e Desenvolvimento de Sistemas',
     instituicao: 'UniCesumar',
-    tipo: 'Tecnólogo · Em andamento',
-    periodo: '2024 — presente',
-    detalhe: 'Graduação iniciada em 2024, com transferência de instituição em 2026.'
+    tipo: 'Tecnólogo · EAD',
+    periodo: '2026',
+    detalhe: 'Em andamento.'
   },
+  formacoes: [
+    {
+      id: 'unicesumar',
+      instituicao: 'UniCesumar',
+      curso: 'Análise e Desenvolvimento de Sistemas',
+      grau: 'Tecnólogo',
+      modalidade: 'EAD',
+      tipo: 'Tecnólogo · EAD',
+      periodoLabel: 'Período',
+      periodo: '2026',
+      situacao: 'Em andamento',
+      estado: 'atual',
+      logoEscuro: './assets/img/formacoes/unicesumar-logo-branco.webp',
+      logoClaro: './assets/img/formacoes/unicesumar-logo.webp',
+      logoAlt: 'Logotipo oficial da UniCesumar',
+      site: 'https://www.unicesumar.edu.br/cursos/graduacao/tecnologo-em-analise-e-desenvolvimento-de-sistemas/ead/'
+    },
+    {
+      id: 'impacta',
+      instituicao: 'Faculdade Impacta Tecnologia',
+      curso: 'Sistemas de Informação',
+      grau: 'Bacharelado',
+      modalidade: 'EAD',
+      tipo: 'Bacharelado · EAD',
+      periodoLabel: 'Início previsto',
+      periodo: 'fevereiro de 2027',
+      situacao: 'Ingresso previsto',
+      estado: 'previsto',
+      logoEscuro: './assets/img/formacoes/impacta-logo-branco.webp',
+      logoClaro: './assets/img/formacoes/impacta-logo-branco.webp',
+      inverterNoClaro: true,
+      logoAlt: 'Logotipo oficial da Faculdade Impacta Tecnologia',
+      site: 'https://www.impacta.edu.br/graduacoes/sistemas-de-informacao-ead'
+    }
+  ],
   habilidades: [
     { titulo: 'Linguagens e fundamentos', itens: ['Java', 'Orientação a objetos', 'Lógica de programação', 'JavaScript'] },
     { titulo: 'Dados e web', itens: ['SQL', 'MySQL', 'HTML', 'CSS', 'DOM'] },
     { titulo: 'Ferramentas', itens: ['Git / GitHub', 'Linux', 'IntelliJ IDEA', 'VS Code', 'Docker (fundamentos)'] }
   ],
+  perfil: {
+    apresentacao: 'Desenvolvedor back-end em formação, unindo a prática em suporte técnico ao estudo de Java e SQL.',
+    objetivo: 'Estágio em desenvolvimento back-end',
+    foco: 'Java, orientação a objetos e SQL',
+    visaoGeral: [
+      'Estudo Análise e Desenvolvimento de Sistemas na UniCesumar e busco estágio em back-end. Pratico Java e orientação a objetos nos meus projetos e estudo SQL. Trabalho com diagnóstico e manutenção de impressoras e scanners, além de configurar equipamentos em rede.',
+      'Na rotina do suporte técnico, aprendi a investigar falhas com calma, testar hipóteses e validar soluções antes de entregar um equipamento. É essa mesma disciplina que aplico ao estudar programação.',
+      'Busco meu primeiro estágio em desenvolvimento back-end para participar de projetos reais, receber retorno técnico e evoluir trabalhando em equipe.'
+    ],
+    habilidadesPorUso: [
+      {
+        titulo: 'Programação',
+        subtitulo: 'Back-end e orientação a objetos',
+        acento: 'orange',
+        layout: 'grade-icones',
+        itensDetalhados: [
+          { nome: 'Java', icone: 'java' },
+          { nome: 'Orientação a objetos', icone: 'poo' },
+          { nome: 'Lógica de programação', icone: 'logica' }
+        ],
+        itens: ['Java', 'Orientação a objetos', 'Lógica de programação'],
+        exemplos: [
+          {
+            texto: 'No Cofrinho em Java, usei classes, métodos e coleções para guardar moedas, listar valores e calcular o total.',
+            projetoSlug: 'cofrinho-java',
+            projetoLabel: 'Ver Cofrinho em Java'
+          },
+          {
+            texto: 'No Modelo acadêmico, estruturei as entidades Aluno, Professor e Turma para praticar encapsulamento e relacionamentos entre classes.',
+            projetoSlug: 'modelo-academico',
+            projetoLabel: 'Ver Modelo acadêmico'
+          }
+        ]
+      },
+      {
+        titulo: 'Banco de dados',
+        subtitulo: 'Consultas e estruturação de dados',
+        acento: 'purple',
+        layout: 'grade-icones',
+        itensDetalhados: [
+          { nome: 'SQL', icone: 'sql' },
+          { nome: 'MySQL', icone: 'mysql' }
+        ],
+        itens: ['SQL', 'MySQL'],
+        exemplos: [
+          {
+            texto: 'Estudo modelagem relacional e consultas em SQL com MySQL para aplicar persistência de dados nos meus projetos back-end.'
+          }
+        ]
+      },
+      {
+        titulo: 'Web',
+        subtitulo: 'Estrutura, estilo e interatividade',
+        acento: 'orange',
+        layout: 'grade-icones',
+        itensDetalhados: [
+          { nome: 'HTML', icone: 'html' },
+          { nome: 'CSS', icone: 'css' },
+          { nome: 'JavaScript', icone: 'javascript' },
+          { nome: 'DOM', icone: 'dom' }
+        ],
+        itens: ['HTML', 'CSS', 'JavaScript', 'DOM'],
+        exemplos: [
+          {
+            texto: 'Neste portfólio, construo páginas semânticas em HTML, layouts responsivos em CSS puro e interações com JavaScript manipulando o DOM.'
+          }
+        ]
+      },
+      {
+        titulo: 'Ferramentas',
+        subtitulo: 'Ambiente de desenvolvimento e rotina',
+        acento: 'purple',
+        layout: 'grade-icones',
+        itensDetalhados: [
+          { nome: 'Git', icone: 'git' },
+          { nome: 'Linux', icone: 'linux' },
+          { nome: 'Docker', icone: 'docker', legenda: 'Fundamentos' },
+          { nome: 'IntelliJ IDEA', icone: 'intellij' },
+          { nome: 'VS Code', icone: 'vscode' }
+        ],
+        itens: ['Git / GitHub', 'Linux', 'Docker (fundamentos)', 'IntelliJ IDEA', 'VS Code'],
+        exemplos: [
+          {
+            texto: 'Versiono estudos com Git e GitHub, utilizo Linux no dia a dia, programo no IntelliJ IDEA e no VS Code e estudo os fundamentos de Docker.'
+          }
+        ]
+      }
+    ],
+    experienciaResumo: 'No dia a dia com impressoras e scanners, sigo um fluxo direto: entender o sintoma, testar hipóteses, executar o reparo e confirmar o funcionamento estável antes de encerrar o atendimento.',
+    acoesTecnicas: [
+      {
+        titulo: 'Investigar falhas',
+        descricao: 'Analisar sintomas, isolar a causa do defeito e validar hipóteses com testes práticos.'
+      },
+      {
+        titulo: 'Testar após a manutenção',
+        descricao: 'Validar impressão, digitalização e estabilidade do equipamento depois do reparo.'
+      },
+      {
+        titulo: 'Configurar dispositivos em rede',
+        descricao: 'Instalar drivers, ajustar conexão e configurar impressoras e scanners compartilhados em rede.'
+      },
+      {
+        titulo: 'Documentar procedimentos',
+        descricao: 'Registrar ocorrências e comunicar diagnósticos e soluções técnicas com clareza.'
+      }
+    ],
+    printOpsNota: 'A partir dessa prática no suporte técnico, estou planejando o PrintOps: uma ideia de sistema para cadastrar impressoras em rede, consultar disponibilidade e suprimentos via SNMP e acompanhar manutenções. Ainda está em planejamento.'
+  },
   /** Projeto futuro: aparece APENAS em uma área separada, como planejamento. */
   proximoProjeto: {
     nome: 'PrintOps',

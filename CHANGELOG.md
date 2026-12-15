@@ -1,3 +1,10 @@
+## v3.3 — Academic Timeline 3D
+
+- Nova apresentação de Formação acadêmica baseada no layout escolhido: cartões horizontais ligados por linha do tempo.
+- Ícones 3D institucionais compactos em vez de banners grandes.
+- Preserva as datas informadas, o estado previsto da Faculdade Impacta e os links oficiais.
+- Ajustes de responsividade, teclado e redução de movimento.
+
 # Changelog
 
 ## 3.0.0 — Minimal Zoom Navigation (2026-12-13)
@@ -15,3 +22,9 @@
 - Testes com Chromium/Playwright em memória e auditoria estática de caminhos/âncoras.
 
 **A publicar:** os arquivos estão prontos como versão local, mas não foram enviados a um repositório remoto.
+
+## v3.1.0 — Split Navigation (nova branch)
+
+- Destaque editorial para Projetos, com quatro rotas compactas na lateral.
+- Zoom de entrada/saída, filtros e páginas de projeto preservados.
+- Breakpoints 320–1920px, foco por teclado e redução de movimento.

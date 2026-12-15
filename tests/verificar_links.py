@@ -16,7 +16,7 @@ class Links(HTMLParser):
         if tag=='script' and 'src' in d:self.assets.append(d['src'])
 
 pages={}
-for name in ('index.html','projeto.html'):
+for name in ('index.html','projeto.html','sobre.html'):
     parser=Links();parser.feed((ROOT/name).read_text(encoding='utf-8'));pages[name]=parser
 problems=[];count=0
 for page,html in pages.items():

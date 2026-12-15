@@ -76,17 +76,16 @@ with sync_playwright() as p:
  pg.keyboard.press('Escape');pg.wait_for_timeout(520)
  check('ESC back home',pg.locator('#inicio').is_visible())
  check('reverse zoom direction',pg.locator('html').get_attribute('data-zoom')=='back')
- for k in ['experiencia','sobre','curriculo','contato']:
+ for k in ['experiencia','curriculo','contato']:
   pg.locator(f'.home-menu a[href="#{k}"]').click();pg.wait_for_timeout(500)
   check(f'open {k}',pg.locator(f'#{k}').is_visible(),pg.url)
-  if k=='sobre': pg.screenshot(path=str(out/'about-desktop.png'),full_page=True,animations='disabled')
   if k=='curriculo':check('PDF button',pg.locator('a[data-curriculo][href$=".pdf"]').count()==1)
   if k=='contato':check('email button',pg.locator('a[href^="mailto:"]').count()==1)
-  if k=='sobre':
+  if k=='experiencia':
    pg.locator('.skip-link').focus()
    pg.keyboard.press('Enter')
    pg.wait_for_timeout(50)
-   check('Skip link does not reset scene',pg.locator('#sobre').is_visible())
+   check('Skip link does not reset scene',pg.locator('#experiencia').is_visible())
   pg.locator('[data-return]').click();pg.wait_for_timeout(500)
   check(f'return {k}',pg.locator('#inicio').is_visible())
  pg.locator('[data-theme-toggle]').click()
@@ -102,10 +101,9 @@ with sync_playwright() as p:
   dims=page.evaluate('[document.documentElement.clientWidth,document.documentElement.scrollWidth]')
   check(f'home {width} no overflow',dims[1]<=dims[0]+1,dims)
   if width in (320,390,768,1440):page.screenshot(path=str(out/f'home-{width}.png'),full_page=True,animations='disabled')
-  page.locator('.home-menu a[href="#sobre"]').click();page.wait_for_timeout(500)
+  page.locator('.home-menu a[href="#experiencia"]').click();page.wait_for_timeout(500)
   dims=page.evaluate('[document.documentElement.clientWidth,document.documentElement.scrollWidth]')
-  check(f'about {width} no overflow',dims[1]<=dims[0]+1,dims)
-  if width==390:page.screenshot(path=str(out/'about-mobile.png'),full_page=True,animations='disabled')
+  check(f'experience {width} no overflow',dims[1]<=dims[0]+1,dims)
   page.close()
  for width,height in [(320,780),(390,844),(768,900),(1440,900),(1920,1080)]:
   pg=b.new_page(viewport={'width':width,'height':height})
