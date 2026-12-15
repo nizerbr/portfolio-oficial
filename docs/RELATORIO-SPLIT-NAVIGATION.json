@@ -1,7 +1,0 @@
-{
-  "aprovados": 78,
-  "total": 78,
-  "falhas": [],
-  "erros_js": [],
-  "observacao": "Testes em Chromium com HTML/CSS/JS reais carregados em memória; a sandbox bloqueia URLs locais. Links relativos auditados separadamente."
-}

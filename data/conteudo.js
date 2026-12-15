@@ -1,9 +1,4 @@
-/**
- * EDITE AQUI: todo o conteúdo do site fica neste arquivo.
- * Não é necessário modificar HTML/CSS/JS ao adicionar projetos.
- * Campos de URL vazios escondem o respectivo botão.
- * Confira e-mail, GitHub, instituição e trabalhos antes de publicar.
- */
+// Dados estruturados do portfólio (perfil, formação, habilidades, experiência e projetos).
 window.PORTFOLIO = {
   pessoa: {
     nome: 'Nicolas Rodrigues',
@@ -17,9 +12,8 @@ window.PORTFOLIO = {
       'No trabalho, lido com impressoras e scanners: investigo falhas, testo hipóteses e procuro soluções que realmente funcionem. Essa rotina influencia a forma como estudo programação.',
       'Quero um estágio em desenvolvimento back-end para participar de projetos reais, receber feedback técnico e aprender em equipe.'
     ],
-    // Confirme a titularidade do e-mail antes de publicar. Link social sem confirmação fica oculto.
     email: 'nr.nicolas@outlook.com',
-    github: '', // O perfil do ZIP original não pôde ser confirmado; informe seu GitHub real.
+    github: 'https://github.com/nizerbr',
     linkedin: '',
     curriculo: './assets/docs/curriculo-nicolas-rodrigues.pdf'
   },

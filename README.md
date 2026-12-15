@@ -12,9 +12,9 @@ Atualmente, aprofundo meus conhecimentos em **Java, orientação a objetos e SQL
 
 ## Sobre este portfólio
 
-Este é meu espaço para reunir projetos, experiência profissional e evolução como desenvolvedor. A proposta é apresentar não só as tecnologias que estudo, mas também os problemas que procuro resolver e o que aprendo durante o processo.
+Este é meu espaço para reunir projetos, formação acadêmica, experiência profissional e evolução como desenvolvedor. A proposta é apresentar não só as tecnologias que estudo, mas também os problemas que procuro resolver e o que aprendo durante o processo.
 
-O site é desenvolvido com **HTML5, CSS3 e JavaScript puro**, sem frameworks. Possui layout responsivo, navegação por seções, páginas individuais para projetos e temas claro e escuro.
+O site é desenvolvido com **HTML5, CSS3 e JavaScript puro**, sem frameworks. Conta com navegação por seções, página dedicada de perfil (**Sobre mim**) com abas interativas, páginas individuais para projetos e temas claro e escuro.
 
 ## Projetos e estudos
 
@@ -30,9 +30,9 @@ O site é desenvolvido com **HTML5, CSS3 e JavaScript puro**, sem frameworks. Po
 
 ## Conhecimentos e ferramentas
 
-- **Programação:** Java, orientação a objetos, JavaScript e lógica de programação.
-- **Dados e web:** SQL, MySQL, HTML e CSS.
-- **Ambiente de desenvolvimento:** Git, GitHub, Linux, IntelliJ IDEA e VS Code.
+- **Programação:** Java, orientação a objetos e lógica de programação.
+- **Banco de dados e web:** SQL, MySQL, HTML, CSS, JavaScript e DOM.
+- **Ambiente de desenvolvimento:** Git, Linux, IntelliJ IDEA e VS Code.
 - **Em estudo:** fundamentos de Docker e desenvolvimento de aplicações back-end.
 
 ## Executar localmente
