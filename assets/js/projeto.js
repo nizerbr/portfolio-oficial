@@ -93,4 +93,24 @@
     bottom.append(nextLink);
   }
   main.replaceChildren(back, header, facts, content, bottom);
+
+  const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  const targets = Array.from(main.querySelectorAll('.detail-header, .detail-facts, .detail-sidebar, .detail-section, .detail-bottom'));
+  if (!reduced && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-revealed');
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
+    const vh = window.innerHeight || document.documentElement.clientHeight || 900;
+    targets.forEach((el, index) => {
+      el.setAttribute('data-reveal', '');
+      el.style.setProperty('--reveal-delay', Math.min(index * 55, 220) + 'ms');
+      const rect = el.getBoundingClientRect();
+      if (rect.width > 0 && rect.top < vh - 20 && rect.bottom > 0) el.classList.add('is-revealed');
+      else observer.observe(el);
+    });
+  }
 })();

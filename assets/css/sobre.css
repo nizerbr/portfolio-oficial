@@ -89,6 +89,7 @@
 }
 
 .profile-tabs {
+  position: relative;
   display: flex;
   align-items: stretch;
   gap: 6px;
@@ -152,6 +153,26 @@
 
 .profile-tab[aria-selected="true"] .tab-index {
   color: var(--orange);
+}
+
+.profile-tabs.has-tab-indicator .profile-tab[aria-selected="true"]::after {
+  opacity: 0;
+}
+
+.profile-tab-indicator {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 0;
+  background: var(--orange);
+  pointer-events: none;
+  transform: translateX(0);
+  transition: transform .26s cubic-bezier(.22, 1, .36, 1), width .26s cubic-bezier(.22, 1, .36, 1), opacity .18s ease;
+}
+
+.profile-tab-indicator.is-instant {
+  transition: none;
 }
 
 .profile-tab:focus-visible {
@@ -232,6 +253,7 @@
 
 .profile-card {
   position: relative;
+  isolation: isolate;
   padding: 24px 26px;
   border-radius: 10px;
   border: 1px solid var(--line);
@@ -249,6 +271,22 @@
   height: 2px;
   background: var(--orange);
   pointer-events: none;
+}
+
+.profile-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(320px circle at var(--mx, 22%) var(--my, 14%), rgba(255, 139, 93, .1), rgba(183, 165, 255, .045) 45%, transparent 68%);
+  opacity: 0;
+  transition: opacity .32s ease;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.profile-card:hover::after,
+.profile-card:focus-within::after {
+  opacity: 1;
 }
 
 .profile-card-kicker {
@@ -335,6 +373,7 @@
 
 .skill-category-card {
   position: relative;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -351,12 +390,14 @@
   --skill-accent: var(--orange);
   --skill-border: rgba(255, 139, 93, .38);
   --skill-soft: var(--orange-soft);
+  --skill-glow: rgba(255, 139, 93, .11);
 }
 
 .skill-category-card--purple {
   --skill-accent: var(--purple);
   --skill-border: rgba(183, 165, 255, .36);
   --skill-soft: var(--purple-soft);
+  --skill-glow: rgba(183, 165, 255, .11);
 }
 
 .skill-category-card::before {
@@ -371,6 +412,17 @@
   pointer-events: none;
 }
 
+.skill-category-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(320px circle at var(--mx, 22%) var(--my, 14%), var(--skill-glow), transparent 68%);
+  opacity: 0;
+  transition: opacity .32s ease;
+  pointer-events: none;
+  z-index: -1;
+}
+
 .skill-category-card:hover,
 .skill-category-card:focus-within {
   border-color: var(--skill-border);
@@ -380,6 +432,11 @@
 .skill-category-card:hover::before,
 .skill-category-card:focus-within::before {
   width: 84px;
+}
+
+.skill-category-card:hover::after,
+.skill-category-card:focus-within::after {
+  opacity: 1;
 }
 
 .skill-category-head {
@@ -719,12 +776,18 @@ html[data-theme="light"] .profile-tab:hover {
   background: rgba(35, 34, 39, .035);
 }
 
+html[data-theme="light"] .profile-card::after {
+  background: radial-gradient(320px circle at var(--mx, 22%) var(--my, 14%), rgba(184, 76, 34, .07), rgba(101, 82, 162, .035) 45%, transparent 68%);
+}
+
 html[data-theme="light"] .skill-category-card--orange {
   --skill-border: rgba(184, 76, 34, .32);
+  --skill-glow: rgba(184, 76, 34, .075);
 }
 
 html[data-theme="light"] .skill-category-card--purple {
   --skill-border: rgba(101, 82, 162, .32);
+  --skill-glow: rgba(101, 82, 162, .075);
 }
 
 html[data-theme="light"] .exp-period-badge,
@@ -813,10 +876,13 @@ html[data-theme="light"] .tech-icon-box {
 @media (prefers-reduced-motion: reduce) {
   .profile-panel,
   .profile-tab,
+  .profile-tab-indicator,
+  .profile-card::after,
   .profile-link-btn,
   .profile-link-btn span:last-child,
   .skill-category-card,
   .skill-category-card::before,
+  .skill-category-card::after,
   .skill-project-link,
   .tech-tile,
   .tech-icon-box,

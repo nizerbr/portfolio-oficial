@@ -202,6 +202,63 @@
     return link;
   }
 
+  function bindSpotlight(cards) {
+    if (!cards.length) return;
+    if (!window.matchMedia?.('(hover: hover) and (pointer: fine)').matches) return;
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+
+    cards.forEach(card => {
+      if (!card || card.dataset.spotlightBound === '1') return;
+      card.dataset.spotlightBound = '1';
+      let raf = 0;
+      card.addEventListener('pointermove', event => {
+        const rect = card.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const mx = (((event.clientX - rect.left) / rect.width) * 100).toFixed(1) + '%';
+        const my = (((event.clientY - rect.top) / rect.height) * 100).toFixed(1) + '%';
+        if (raf) cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(() => {
+          card.style.setProperty('--mx', mx);
+          card.style.setProperty('--my', my);
+          raf = 0;
+        });
+      });
+    });
+  }
+
+  const SOBRE_REVEAL_SELECTOR = '.overview-story, .profile-card, .edu-card, .skill-category-card, .exp-profile-card, .printops-note';
+  const sobreObserver = 'IntersectionObserver' in window
+    ? new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-revealed');
+          sobreObserver.unobserve(entry.target);
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' })
+    : null;
+
+  function observeReveals(container, selector = SOBRE_REVEAL_SELECTOR) {
+    if (!container) return;
+    const targets = selector ? $$(selector, container) : [container];
+    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (reduced || !sobreObserver) {
+      targets.forEach(el => el.classList.add('is-revealed'));
+      return;
+    }
+    const vh = window.innerHeight || document.documentElement.clientHeight || 900;
+    targets.forEach((el, index) => {
+      if (el.classList.contains('is-revealed')) return;
+      el.setAttribute('data-reveal', '');
+      el.style.setProperty('--reveal-delay', Math.min(index * 55, 220) + 'ms');
+      const rect = el.getBoundingClientRect();
+      if (rect.width > 0 && rect.top < vh - 20 && rect.bottom > 0) {
+        el.classList.add('is-revealed');
+      } else {
+        sobreObserver.observe(el);
+      }
+    });
+  }
+
   function bindCardDepth(cards) {
     if (!cards.length) return;
     if (!window.matchMedia?.('(hover: hover) and (pointer: fine)').matches) return;
@@ -479,12 +536,19 @@
         expRoot.append(note);
       }
     }
+
+    bindSpotlight($$('.profile-card, .skill-category-card'));
   }
 
   function setupTabs() {
     const tablist = $('[role="tablist"]');
     const tabs = $$('[role="tab"]', tablist || document);
     if (!tablist || !tabs.length) return;
+
+    const indicator = node('span', 'profile-tab-indicator');
+    indicator.setAttribute('aria-hidden', 'true');
+    tablist.append(indicator);
+    tablist.classList.add('has-tab-indicator');
 
     const validTabs = new Set(tabs.map(t => t.dataset.tab));
     const aliases = {
@@ -501,10 +565,26 @@
       return validTabs.has(mapped) ? mapped : tabs[0].dataset.tab;
     }
 
+    function positionIndicator(tab, { instant = false } = {}) {
+      if (!tab) return;
+      const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+      const immediate = instant || reduced;
+      indicator.classList.toggle('is-instant', immediate);
+      indicator.style.width = tab.offsetWidth + 'px';
+      indicator.style.transform = `translateX(${tab.offsetLeft}px)`;
+      if (immediate && !reduced) {
+        requestAnimationFrame(() => indicator.classList.remove('is-instant'));
+      }
+    }
+
+    let currentActiveTab = null;
+    let isFirstActivation = true;
+
     function activateTab(tabId, { focus = false, updateHash = true } = {}) {
       const target = resolveTab(tabId);
       const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
       let activeButton = null;
+      let activePanel = null;
 
       tabs.forEach(tab => {
         const selected = tab.dataset.tab === target;
@@ -512,13 +592,20 @@
         tab.setAttribute('tabindex', selected ? '0' : '-1');
         const panel = document.getElementById(tab.getAttribute('aria-controls') || '');
         if (panel) panel.hidden = !selected;
-        if (selected) activeButton = tab;
+        if (selected) {
+          activeButton = tab;
+          activePanel = panel;
+        }
       });
 
+      currentActiveTab = activeButton;
       if (activeButton) {
+        positionIndicator(activeButton, { instant: isFirstActivation });
+        isFirstActivation = false;
         activeButton.scrollIntoView?.({ behavior: reduced ? 'auto' : 'smooth', block: 'nearest', inline: 'nearest' });
         if (focus) activeButton.focus();
       }
+      if (activePanel) observeReveals(activePanel);
 
       if (updateHash && location.protocol !== 'about:') {
         try {
@@ -526,6 +613,13 @@
         } catch (_) {}
       }
     }
+
+    window.addEventListener('resize', () => {
+      if (currentActiveTab) positionIndicator(currentActiveTab, { instant: true });
+    });
+    document.fonts?.ready?.then(() => {
+      if (currentActiveTab) positionIndicator(currentActiveTab, { instant: true });
+    });
 
     tabs.forEach(tab => {
       tab.addEventListener('click', () => {
@@ -563,5 +657,6 @@
   }
 
   hydrate();
+  observeReveals($('.profile-hero'), '');
   setupTabs();
 })();

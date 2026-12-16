@@ -16,6 +16,61 @@
   const resume = data?.pessoa?.curriculo || '';
   const routeNames = {inicio:'PORTFÓLIO / 2026',projetos:'01 / PROJETOS',experiencia:'02 / EXPERIÊNCIA',curriculo:'04 / CURRÍCULO',contato:'05 / CONTATO'};
   const allViews = new Map($$('[data-view]').map(view => [view.dataset.view, view]));
+  const reducedMotionQuery = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+  const finePointerQuery = window.matchMedia?.('(hover: hover) and (pointer: fine)');
+
+  function bindSpotlight(elements) {
+    if (!finePointerQuery?.matches || reducedMotionQuery?.matches) return;
+    elements.forEach(el => {
+      if (!el || el.dataset.spotlightBound === '1') return;
+      el.dataset.spotlightBound = '1';
+      let raf = 0;
+      el.addEventListener('pointermove', event => {
+        const rect = el.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const mx = (((event.clientX - rect.left) / rect.width) * 100).toFixed(1) + '%';
+        const my = (((event.clientY - rect.top) / rect.height) * 100).toFixed(1) + '%';
+        if (raf) cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(() => {
+          el.style.setProperty('--mx', mx);
+          el.style.setProperty('--my', my);
+          raf = 0;
+        });
+      });
+    });
+  }
+
+  const REVEAL_SELECTOR = '.view-heading, .filter-header, .portfolio-card, .future-project, .experience-item, .editorial-note, .cv-lead, .cv-points > div, .contact-layout > div, .contact-panel';
+  const revealObserver = 'IntersectionObserver' in window
+    ? new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-revealed');
+          revealObserver.unobserve(entry.target);
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' })
+    : null;
+
+  function observeReveals(container) {
+    if (!container) return;
+    const targets = $$(REVEAL_SELECTOR, container);
+    if (reducedMotionQuery?.matches || !revealObserver) {
+      targets.forEach(el => el.classList.add('is-revealed'));
+      return;
+    }
+    const vh = window.innerHeight || document.documentElement.clientHeight || 900;
+    targets.forEach((el, index) => {
+      if (el.classList.contains('is-revealed')) return;
+      el.setAttribute('data-reveal', '');
+      el.style.setProperty('--reveal-delay', Math.min(index * 55, 220) + 'ms');
+      const rect = el.getBoundingClientRect();
+      if (rect.width > 0 && rect.top < vh - 20 && rect.bottom > 0) {
+        el.classList.add('is-revealed');
+      } else {
+        revealObserver.observe(el);
+      }
+    });
+  }
 
   function hydrate() {
     if (!data?.pessoa || !Array.isArray(data.projetos)) {
@@ -76,6 +131,8 @@
       });
       if (count) count.textContent = `${String(visible.length).padStart(2,'0')} / ${String(projects.length).padStart(2,'0')} PROJETOS`;
       $$('[data-filter]', filters || document).forEach(btn => btn.setAttribute('aria-pressed',String(btn.dataset.filter===selected)));
+      bindSpotlight($$('.portfolio-card', grid));
+      if (active === 'projetos') observeReveals(grid);
     }
     drawProjects();
 
@@ -151,6 +208,20 @@
     return allViews.has(key)?key:'inicio';
   }
   let active='inicio';
+  const homeView = allViews.get('inicio');
+  let portraitController = null;
+  function replayHomeEntrance() {
+    if (!homeView) return;
+    if (reducedMotionQuery?.matches) {
+      homeView.classList.remove('is-home-entering');
+      portraitController?.replayIntro?.();
+      return;
+    }
+    homeView.classList.remove('is-home-entering');
+    void homeView.offsetWidth;
+    homeView.classList.add('is-home-entering');
+    portraitController?.replayIntro?.();
+  }
   function changeView(next,{animate=true}={}){
     if(!allViews.has(next)||next===active) return;
     const previous=active;
@@ -163,12 +234,19 @@
       const back=$('[data-return]');if(back) back.hidden=next==='inicio';
       text('[data-route-label]',routeNames[next]);
       window.scrollTo(0,0);
+      if(next!=='inicio') observeReveals(allViews.get(next));
     };
     const focus=()=>{
       const title=$('h1,h2',allViews.get(next));
       if(title){title.setAttribute('tabindex','-1');title.focus({preventScroll:true});}
     };
     const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (next === 'inicio') {
+      update();
+      if (animate && !reduced) replayHomeEntrance();
+      focus();
+      return;
+    }
     if(animate&&!reduced&&typeof document.startViewTransition==='function'){
       try{const transition=document.startViewTransition(update);transition.finished.then(focus,focus);return;}catch(_){/* Fall back to instant navigation. */}
     }
@@ -183,6 +261,9 @@
   const back=$('[data-return]');if(back) back.hidden=initial==='inicio';
   text('[data-route-label]',routeNames[initial]);
   hydrate();
+  bindSpotlight($$('.split-feature'));
+  if (initial === 'inicio' && !reducedMotionQuery?.matches) homeView?.classList.add('is-home-entering');
+  if (initial !== 'inicio') observeReveals(allViews.get(initial));
 
   function initHeroPortrait() {
     const canvas = $('#hero-portrait');
@@ -298,7 +379,8 @@
         const disp = Math.hypot(p.x - p.ox, p.y - p.oy);
         const speed = Math.hypot(p.vx, p.vy);
         const targetGlow = Math.min(1, disp * 0.09 + speed * 0.22);
-        p.glow += (targetGlow - p.glow) * 0.28;
+        const glowRate = targetGlow === 0 && disp < 0.08 ? 0.085 : 0.28;
+        p.glow += (targetGlow - p.glow) * glowRate;
 
         if (Math.abs(p.ox - p.x) > 0.04 || Math.abs(p.oy - p.y) > 0.04 || p.glow > 0.01) {
           moving = true;
@@ -425,6 +507,28 @@
       });
     }
 
+    function scatterIntro() {
+      if (reducedMotion || active !== 'inicio') {
+        draw();
+        return;
+      }
+      const cx = LOGICAL * 0.5;
+      const cy = LOGICAL * 0.5;
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        const dx = p.ox - cx;
+        const dy = p.oy - cy;
+        const dist = Math.hypot(dx, dy) || 1;
+        const seed = Math.abs(Math.sin(i * 12.9898) * 43758.5453) % 1;
+        const spread = 16 + seed * 18;
+        p.x = p.ox + (dx / dist) * spread;
+        p.y = p.oy + (dy / dist) * spread - 4;
+        p.glow = 0.35 + (i % 5) * 0.1;
+      }
+      draw();
+      startLoop();
+    }
+
     function buildFromFallback() {
       if (built) return;
       built = true;
@@ -437,7 +541,7 @@
           pushParticle(row, col, Number(ch));
         }
       }
-      draw();
+      scatterIntro();
     }
 
     const img = new Image();
@@ -465,7 +569,7 @@
             pushParticle(row, col, tone);
           }
         }
-        draw();
+        scatterIntro();
       } catch (_) {
         buildFromFallback();
       }
@@ -475,9 +579,30 @@
     img.onerror = buildFromFallback;
     img.src = './assets/minha-foto.png';
     if (img.complete && img.naturalWidth > 0) buildFromImage();
+
+    function replayIntro() {
+      if (!particles.length) return;
+      waves.length = 0;
+      if (reducedMotion) {
+        snapStatic();
+        return;
+      }
+      scatterIntro();
+    }
+
+    setInterval(() => {
+      if (document.hidden || reducedMotion || active !== 'inicio' || pointer.active || waves.length > 0 || !particles.length) return;
+      for (let k = 0; k < 3; k++) {
+        const p = particles[Math.floor(Math.random() * particles.length)];
+        if (p) p.glow = Math.max(p.glow, 0.88);
+      }
+      startLoop();
+    }, 3400);
+
+    return { replayIntro };
   }
 
-  initHeroPortrait();
+  portraitController = initHeroPortrait();
 
   document.addEventListener('click',event=>{
     const anchor=event.target.closest?.('a[href^="#"]');
@@ -485,7 +610,13 @@
     const route=anchor.hash.slice(1);
     if(!allViews.has(route)) return;
     event.preventDefault();
-    if(route===active) return;
+    if(route===active){
+      if(route==='inicio'){
+        window.scrollTo({top:0,behavior:reducedMotionQuery?.matches?'auto':'smooth'});
+        replayHomeEntrance();
+      }
+      return;
+    }
     pushRoute(route);
     changeView(route);
   });

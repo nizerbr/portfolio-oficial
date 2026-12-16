@@ -144,3 +144,54 @@ html[data-theme="light"] .edu-logo-box{background:var(--bg);box-shadow:inset 0 1
 @media(max-width:900px){.home-hero{grid-template-columns:minmax(0,1fr) 240px;gap:24px}.hero-portrait-canvas{width:240px;height:240px}}
 @media(max-width:720px){.home-hero{grid-template-columns:1fr;gap:24px}.home-hero-portrait{justify-self:center}.hero-portrait-canvas{width:min(260px,100%);height:auto}}
 @media(max-width:420px){.hero-portrait-canvas{width:min(230px,100%)}}
+
+/* Micro-animações editoriais */
+html[data-theme="light"] .availability-dot{background:#2f7d4c;box-shadow:0 0 0 3px rgba(47,125,76,.14)}
+.split-spotlight{position:absolute;inset:0;pointer-events:none;z-index:-1;opacity:0;background:radial-gradient(360px circle at var(--mx,24%) var(--my,20%),rgba(255,139,93,.13),rgba(183,165,255,.06) 42%,transparent 68%);transition:opacity .32s ease}
+html[data-theme="light"] .split-spotlight{background:radial-gradient(360px circle at var(--mx,24%) var(--my,20%),rgba(184,76,34,.085),rgba(101,82,162,.04) 42%,transparent 68%)}
+.split-feature:hover .split-spotlight,.split-feature:focus-visible .split-spotlight{opacity:1}
+.portfolio-card{position:relative;overflow:hidden;isolation:isolate}
+.portfolio-card::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;opacity:0;background:radial-gradient(320px circle at var(--mx,22%) var(--my,18%),rgba(255,139,93,.12),rgba(183,165,255,.05) 45%,transparent 68%);transition:opacity .32s ease}
+html[data-theme="light"] .portfolio-card::after{background:radial-gradient(320px circle at var(--mx,22%) var(--my,18%),rgba(184,76,34,.08),rgba(101,82,162,.035) 45%,transparent 68%)}
+.portfolio-card:hover::after,.portfolio-card:focus-within::after{opacity:1}
+/* Botão HOME pixel/terminal no cabeçalho */
+.home-control{display:inline-flex;align-items:center;gap:10px;width:max-content;min-height:40px;padding:5px 13px 5px 6px;border:1px solid var(--line);border-radius:6px;background:linear-gradient(155deg,rgba(255,255,255,.03),transparent 70%),var(--panel);color:var(--ink);text-decoration:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 8px 18px -14px rgba(0,0,0,.6);transition:border-color .22s ease,background-color .22s ease,transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s ease}
+.home-control-icon{width:28px;height:28px;border-radius:4px;display:grid;place-items:center;background:var(--panel-2);border:1px solid var(--line-strong);color:var(--ink);flex:none;transition:border-color .22s ease,background-color .22s ease,color .22s ease}
+.home-control-icon svg{display:block;transition:transform .24s cubic-bezier(.2,.8,.2,1)}
+.home-icon-spark{transform-box:fill-box;transform-origin:center;transition:transform .24s cubic-bezier(.2,.8,.2,1)}
+.home-control-text{display:inline-flex;align-items:baseline;gap:5px;font:600 11px/1 var(--mono);letter-spacing:.1em}
+.home-control-path{color:var(--purple);font-weight:500;letter-spacing:0}
+.home-control-label{color:var(--ink);transition:color .2s ease}
+.home-control:hover,.home-control:focus-visible{border-color:var(--orange);background:linear-gradient(155deg,var(--orange-soft),transparent 75%),var(--panel);transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 12px 24px -16px rgba(255,139,93,.35)}
+.home-control:active{transform:translateY(0) scale(.97)}
+.home-control:hover .home-control-icon,.home-control:focus-visible .home-control-icon{border-color:var(--orange);color:var(--orange)}
+.home-control:hover .home-control-icon svg,.home-control:focus-visible .home-control-icon svg{transform:translateY(-1px) scale(1.06)}
+.home-control:hover .home-icon-spark,.home-control:focus-visible .home-icon-spark{transform:scale(1.25)}
+.home-control:hover .home-control-label,.home-control:focus-visible .home-control-label{color:var(--orange)}
+html[data-theme="light"] .home-control{background:linear-gradient(155deg,rgba(255,255,255,.85),rgba(255,255,255,0) 70%),var(--panel);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 6px 16px -12px rgba(35,34,39,.18)}
+html[data-theme="light"] .home-control:hover,html[data-theme="light"] .home-control:focus-visible{background:linear-gradient(155deg,var(--orange-soft),transparent 78%),var(--panel);box-shadow:inset 0 1px 0 rgba(255,255,255,1),0 10px 20px -14px rgba(184,76,34,.22)}
+@media(max-width:420px){.home-control{min-height:36px;padding:4px 10px 4px 5px;gap:8px}.home-control-icon{width:26px;height:26px}.home-control-path{display:none}}
+
+@media(prefers-reduced-motion:no-preference){
+ @keyframes availability-pulse{0%,100%{box-shadow:0 0 0 2px rgba(179,212,189,.22)}50%{box-shadow:0 0 0 6px rgba(179,212,189,.02)}}
+ @keyframes availability-pulse-light{0%,100%{box-shadow:0 0 0 2px rgba(47,125,76,.22)}50%{box-shadow:0 0 0 6px rgba(47,125,76,.02)}}
+ @keyframes hero-rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+ @keyframes reveal-up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+ .availability-dot{animation:availability-pulse 2.6s ease-in-out infinite}
+ html[data-theme="light"] .availability-dot{animation-name:availability-pulse-light}
+ .js .home-view.is-home-entering .home-hero-copy .overline{animation:hero-rise .44s cubic-bezier(.2,.8,.2,1) 0ms backwards}
+ .js .home-view.is-home-entering .home-hero-copy h1{animation:hero-rise .48s cubic-bezier(.2,.8,.2,1) 55ms backwards}
+ .js .home-view.is-home-entering .home-hero-copy .home-lead{animation:hero-rise .46s cubic-bezier(.2,.8,.2,1) 110ms backwards}
+ .js .home-view.is-home-entering .split-feature{animation:hero-rise .48s cubic-bezier(.2,.8,.2,1) 155ms backwards}
+ .js .home-view.is-home-entering .split-link:nth-child(1){animation:hero-rise .44s cubic-bezier(.2,.8,.2,1) 195ms backwards}
+ .js .home-view.is-home-entering .split-link:nth-child(2){animation:hero-rise .44s cubic-bezier(.2,.8,.2,1) 240ms backwards}
+ .js .home-view.is-home-entering .split-link:nth-child(3){animation:hero-rise .44s cubic-bezier(.2,.8,.2,1) 285ms backwards}
+ .js .home-view.is-home-entering .split-link:nth-child(4){animation:hero-rise .44s cubic-bezier(.2,.8,.2,1) 330ms backwards}
+ .js .home-view.is-home-entering .home-foot{animation:hero-rise .44s cubic-bezier(.2,.8,.2,1) 370ms backwards}
+ [data-reveal]:not(.is-revealed){opacity:0}
+ [data-reveal].is-revealed{animation:reveal-up .48s cubic-bezier(.2,.8,.2,1) var(--reveal-delay,0ms) backwards}
+}
+@media(prefers-reduced-motion:reduce){
+ .home-control,.home-control-icon,.home-control-icon svg,.home-icon-spark,.home-control-label,.availability-dot,.split-spotlight,.portfolio-card::after,[data-reveal]{animation:none!important;transition:none!important;transform:none!important}
+ [data-reveal]{opacity:1!important}
+}
