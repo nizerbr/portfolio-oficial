@@ -133,3 +133,14 @@ html[data-theme="light"] .edu-logo-box{background:var(--bg);box-shadow:inset 0 1
 @media(max-width:768px){.education-grid{grid-template-columns:1fr}.about-subhead{margin-bottom:24px}}
 @media(max-width:420px){.edu-card{padding:20px 18px 18px}.edu-card-top{margin-bottom:20px}.edu-logo--unicesumar{height:22px}.edu-logo--impacta{height:16px}.edu-logo-box{min-height:38px;padding:7px 11px}.edu-card-main h4{font-size:19px}.edu-period{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.edu-card,.edu-card::before,.edu-card::after,.edu-logo-box,.edu-official-link{transition:none!important;transform:none!important}}
+
+/* Hero 2 colunas com retrato interativo 8-bit */
+.home-hero{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(24px,4.5vw,56px);align-items:center}
+.home-hero-copy{min-width:0}
+.home-hero-copy h1{font-size:clamp(54px,6.4vw,94px)}
+.home-hero-portrait{display:grid;place-items:center;justify-self:end}
+.hero-portrait-canvas{display:block;width:300px;height:300px;max-width:100%;aspect-ratio:1/1;image-rendering:pixelated;border-radius:6px;touch-action:manipulation}
+.hero-portrait-canvas:focus-visible{outline:2px solid var(--purple);outline-offset:6px}
+@media(max-width:900px){.home-hero{grid-template-columns:minmax(0,1fr) 240px;gap:24px}.hero-portrait-canvas{width:240px;height:240px}}
+@media(max-width:720px){.home-hero{grid-template-columns:1fr;gap:24px}.home-hero-portrait{justify-self:center}.hero-portrait-canvas{width:min(260px,100%);height:auto}}
+@media(max-width:420px){.hero-portrait-canvas{width:min(230px,100%)}}

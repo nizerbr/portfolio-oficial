@@ -184,6 +184,301 @@
   text('[data-route-label]',routeNames[initial]);
   hydrate();
 
+  function initHeroPortrait() {
+    const canvas = $('#hero-portrait');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const LOGICAL = 300;
+    const GRID = 36;
+    const CELL = 8;
+    const GAP = 1;
+    const SIZE = CELL - GAP;
+    const ORIGIN = Math.floor((LOGICAL - (GRID * CELL - GAP)) / 2);
+    const RADIUS = 65;
+    const SPRING = 0.085;
+    const DAMPING = 0.80;
+    const ORANGE = [232, 122, 72];
+    const LILAC = [157, 148, 232];
+    const PALETTES = {
+      dark: [[58, 58, 68], [125, 125, 140], [189, 188, 192], [242, 241, 237]],
+      light: [[20, 20, 24], [76, 76, 86], [141, 140, 146], [197, 196, 190]]
+    };
+
+    const particles = [];
+    const waves = [];
+    const pointer = { x: 0, y: 0, active: false };
+    const reducedQuery = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+    let reducedMotion = !!reducedQuery?.matches;
+    let rafId = 0;
+
+    function syncCanvasSize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 3);
+      canvas.width = Math.round(LOGICAL * dpr);
+      canvas.height = Math.round(LOGICAL * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.imageSmoothingEnabled = false;
+    }
+
+    function activePalette() {
+      return root.dataset.theme === 'light' ? PALETTES.light : PALETTES.dark;
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, LOGICAL, LOGICAL);
+      const palette = activePalette();
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        const base = palette[p.tone];
+        if (p.glow > 0.01) {
+          const g = p.glow;
+          const r = Math.round(base[0] + (p.accent[0] - base[0]) * g);
+          const gr = Math.round(base[1] + (p.accent[1] - base[1]) * g);
+          const b = Math.round(base[2] + (p.accent[2] - base[2]) * g);
+          ctx.fillStyle = `rgb(${r},${gr},${b})`;
+        } else {
+          ctx.fillStyle = `rgb(${base[0]},${base[1]},${base[2]})`;
+        }
+        ctx.fillRect(p.x, p.y, SIZE, SIZE);
+      }
+    }
+
+    function snapStatic() {
+      if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+      waves.length = 0;
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.x = p.ox; p.y = p.oy; p.vx = 0; p.vy = 0; p.glow = 0;
+      }
+      draw();
+    }
+
+    function step() {
+      rafId = 0;
+      if (reducedMotion) { snapStatic(); return; }
+
+      for (let w = waves.length - 1; w >= 0; w--) {
+        waves[w].r += waves[w].speed;
+        if (waves[w].r > waves[w].maxR) waves.splice(w, 1);
+      }
+
+      let moving = pointer.active || waves.length > 0;
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+
+        for (let w = 0; w < waves.length; w++) {
+          const wave = waves[w];
+          const dx = p.x - wave.cx;
+          const dy = p.y - wave.cy;
+          const dist = Math.hypot(dx, dy) || 1;
+          if (Math.abs(dist - wave.r) < 26) {
+            const push = (1 - wave.r / wave.maxR) * 5.8;
+            p.vx += (dx / dist) * push;
+            p.vy += (dy / dist) * push;
+          }
+        }
+
+        if (pointer.active) {
+          const dx = p.x + SIZE * 0.5 - pointer.x;
+          const dy = p.y + SIZE * 0.5 - pointer.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < RADIUS && dist > 0.01) {
+            const force = (1 - dist / RADIUS) * 2.1;
+            p.vx += (dx / dist) * force;
+            p.vy += (dy / dist) * force;
+          }
+        }
+
+        p.vx = (p.vx + (p.ox - p.x) * SPRING) * DAMPING;
+        p.vy = (p.vy + (p.oy - p.y) * SPRING) * DAMPING;
+        p.x += p.vx;
+        p.y += p.vy;
+
+        const disp = Math.hypot(p.x - p.ox, p.y - p.oy);
+        const speed = Math.hypot(p.vx, p.vy);
+        const targetGlow = Math.min(1, disp * 0.09 + speed * 0.22);
+        p.glow += (targetGlow - p.glow) * 0.28;
+
+        if (Math.abs(p.ox - p.x) > 0.04 || Math.abs(p.oy - p.y) > 0.04 || p.glow > 0.01) {
+          moving = true;
+        } else {
+          p.x = p.ox; p.y = p.oy; p.vx = 0; p.vy = 0; p.glow = 0;
+        }
+      }
+
+      draw();
+      if (moving) rafId = requestAnimationFrame(step);
+    }
+
+    function startLoop() {
+      if (reducedMotion) return;
+      if (!rafId && particles.length) rafId = requestAnimationFrame(step);
+    }
+
+    function toLogical(event) {
+      const rect = canvas.getBoundingClientRect();
+      if (!rect.width || !rect.height) return { x: LOGICAL * 0.5, y: LOGICAL * 0.5 };
+      return {
+        x: (event.clientX - rect.left) * (LOGICAL / rect.width),
+        y: (event.clientY - rect.top) * (LOGICAL / rect.height)
+      };
+    }
+
+    function triggerWave(cx, cy) {
+      if (reducedMotion || !particles.length) return;
+      waves.push({ cx, cy, r: 0, maxR: 250, speed: 9 });
+      startLoop();
+    }
+
+    canvas.addEventListener('pointermove', event => {
+      if (reducedMotion || !particles.length) return;
+      const pos = toLogical(event);
+      pointer.x = pos.x;
+      pointer.y = pos.y;
+      pointer.active = true;
+      startLoop();
+    });
+
+    canvas.addEventListener('pointerleave', () => {
+      pointer.active = false;
+    });
+
+    canvas.addEventListener('click', event => {
+      const pos = toLogical(event);
+      triggerWave(pos.x, pos.y);
+    });
+
+    canvas.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        triggerWave(LOGICAL * 0.5, LOGICAL * 0.5);
+      }
+    });
+
+    const themeObserver = new MutationObserver(() => draw());
+    themeObserver.observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+
+    reducedQuery?.addEventListener?.('change', event => {
+      reducedMotion = event.matches;
+      if (reducedMotion) snapStatic();
+    });
+
+    window.addEventListener('resize', () => {
+      syncCanvasSize();
+      draw();
+    });
+
+    syncCanvasSize();
+
+    const FALLBACK_GRID = [
+      '..............00000000..............',
+      '..............00000000..............',
+      '...........000100110100000..........',
+      '..........00001000001000010.........',
+      '.........0110101101000001010........',
+      '.......0000010000100010000000.......',
+      '.......0011000000000000001010.......',
+      '......011010000110001000001010......',
+      '......010010011221112111001010......',
+      '......000000123333333322100000......',
+      '.......0000233333333333332000.......',
+      '.......0000233333333333332000.......',
+      '.......0000233333333333332000.......',
+      '.........0000001133310000000........',
+      '.........0020000023200000200........',
+      '.......0130022222000222220030.......',
+      '.......0130020022000200120030.......',
+      '.......0011213033020300212110.......',
+      '.......0121033300232033330120.......',
+      '.........0330002233320000330........',
+      '..........03333330203333330.........',
+      '...........233333212333332..........',
+      '...........233322333233332..........',
+      '...........233111222113332..........',
+      '...........233200111023322..........',
+      '...........002333212332200..........',
+      '...........100233333320001..........',
+      '..........00020112121021000.........',
+      '.........0100220000002210010........',
+      '......000010023220002221001000......',
+      '....00101211023332222322011201000...',
+      '....00101211023332222321011201000...',
+      '...011101211003333333300011201111...',
+      '....11111001100000000000120011111...',
+      '.....111111210000000001120111111....',
+      '........01102000000000220111........'
+    ];
+
+    let built = false;
+
+    function pushParticle(row, col, tone) {
+      const ox = ORIGIN + col * CELL;
+      const oy = ORIGIN + row * CELL;
+      particles.push({
+        ox, oy,
+        x: ox, y: oy,
+        vx: 0, vy: 0,
+        tone,
+        accent: (row + col) % 2 === 0 ? ORANGE : LILAC,
+        glow: 0
+      });
+    }
+
+    function buildFromFallback() {
+      if (built) return;
+      built = true;
+      particles.length = 0;
+      for (let row = 0; row < FALLBACK_GRID.length; row++) {
+        const line = FALLBACK_GRID[row];
+        for (let col = 0; col < line.length; col++) {
+          const ch = line[col];
+          if (ch === '.') continue;
+          pushParticle(row, col, Number(ch));
+        }
+      }
+      draw();
+    }
+
+    const img = new Image();
+    function buildFromImage() {
+      if (built) return;
+      const off = document.createElement('canvas');
+      off.width = GRID;
+      off.height = GRID;
+      const offCtx = off.getContext('2d');
+      if (!offCtx) { buildFromFallback(); return; }
+      try {
+        offCtx.imageSmoothingEnabled = false;
+        offCtx.drawImage(img, 0, 0, GRID, GRID);
+        const { data: pixels } = offCtx.getImageData(0, 0, GRID, GRID);
+        built = true;
+        particles.length = 0;
+
+        for (let row = 0; row < GRID; row++) {
+          for (let col = 0; col < GRID; col++) {
+            const idx = (row * GRID + col) * 4;
+            if (pixels[idx + 3] < 20) continue;
+            const v = 0.299 * pixels[idx] + 0.587 * pixels[idx + 1] + 0.114 * pixels[idx + 2];
+            if (v < 20) continue;
+            const tone = v < 80 ? 0 : v < 145 ? 1 : v < 210 ? 2 : 3;
+            pushParticle(row, col, tone);
+          }
+        }
+        draw();
+      } catch (_) {
+        buildFromFallback();
+      }
+    }
+
+    img.onload = buildFromImage;
+    img.onerror = buildFromFallback;
+    img.src = './assets/minha-foto.png';
+    if (img.complete && img.naturalWidth > 0) buildFromImage();
+  }
+
+  initHeroPortrait();
+
   document.addEventListener('click',event=>{
     const anchor=event.target.closest?.('a[href^="#"]');
     if(!anchor||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey) return;
